@@ -349,38 +349,115 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   }
 }
 
-/* Slick Arrow Controls */
-.advancedView .slick-prev,
-.advancedView .slick-next {
-  z-index: 5;
-  width: 28px;
-  height: 28px;
-  opacity: 0.85;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+/* Slick Arrow Controls - Modern glassmorphic style matching Image Gallery */
+.advancedView .slick-prev::before,
+.advancedView .slick-next::before {
+  content: none !important;
+  display: none !important;
 }
 
-.advancedView .slick-prev:hover,
-.advancedView .slick-next:hover {
-  opacity: 1;
+.advancedView .slick-prev,
+.advancedView .slick-next {
+  z-index: 10 !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 9999px !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16) !important;
+  filter: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.9 !important;
+  cursor: pointer;
+  top: 50% !important;
+  bottom: auto !important;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease !important;
+}
+
+.advancedView .slick-prev .yc-carousel-btn-icon,
+.advancedView .slick-next .yc-carousel-btn-icon,
+.advancedView .slick-prev svg,
+.advancedView .slick-next svg {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  fill: currentColor !important;
+  pointer-events: none;
 }
 
 .advancedView .slick-prev {
-  left: -20px;
-  transform: translateY(-50%);
+  left: -21px !important;
+  right: auto !important;
+  transform: translateY(-50%) !important;
 }
 
 .advancedView .slick-next {
-  right: -20px;
-  transform: translateY(-50%);
+  right: -21px !important;
+  left: auto !important;
+  transform: translateY(-50%) !important;
 }
 
-/* On mobile / tablet, pull arrows inside visible boundary */
+@media (hover: hover) and (pointer: fine) {
+  .advancedView .slick-prev:hover:not(:disabled),
+  .advancedView .slick-next:hover:not(:disabled) {
+    opacity: 1 !important;
+    background: var(--yc-color-primary, #d92518) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(217, 37, 24, 0.4) !important;
+    transform: translateY(-50%) scale(1.06) !important;
+  }
+}
+
+.advancedView .slick-prev:active:not(:disabled),
+.advancedView .slick-next:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.96) !important;
+}
+
+.advancedView .slick-prev:focus-visible,
+.advancedView .slick-next:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+  background: var(--yc-color-primary, #d92518) !important;
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 0 5px var(--yc-color-primary, #d92518),
+    0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.advancedView .slick-prev:disabled,
+.advancedView .slick-next:disabled,
+.advancedView .slick-prev.slick-disabled,
+.advancedView .slick-next.slick-disabled {
+  opacity: 0.38 !important;
+  cursor: default !important;
+}
+
+/* On mobile / tablet, keep arrows inside the 1.5rem (21px) side padding */
 @media screen and (max-width: 991px) {
   .advancedView .slick-prev {
-    left: 8px !important;
+    left: -21px !important;
   }
   .advancedView .slick-next {
-    right: 8px !important;
+    right: -21px !important;
   }
 }
 
@@ -397,39 +474,34 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   right: max(20px, calc((100% - var(--layout-container-width, 1440px)) / 2 + 20px)) !important;
 }
 
-/* When carousel is ON A ROW: contain arrows strictly within column boundary */
+/* When carousel is ON A ROW: place arrows outside the image in the column padding/gutter */
 .row-column .advancedView .slick-prev,
 .block.row .advancedView .slick-prev,
 .columns-view .advancedView .slick-prev {
-  left: 10px !important;
+  left: -21px !important;
   right: auto !important;
   z-index: 10 !important;
   transform: translateY(-50%) !important;
-  opacity: 0.9 !important;
 }
 
 .row-column .advancedView .slick-next,
 .block.row .advancedView .slick-next,
 .columns-view .advancedView .slick-next {
-  right: 10px !important;
+  right: -21px !important;
   left: auto !important;
   z-index: 10 !important;
   transform: translateY(-50%) !important;
-  opacity: 0.9 !important;
 }
 
-.row-column .advancedView .slick-prev:hover,
-.block.row .advancedView .slick-prev:hover,
-.columns-view .advancedView .slick-prev:hover {
-  opacity: 1 !important;
-  transform: translateY(-50%) scale(1.1) !important;
-}
-
-.row-column .advancedView .slick-next:hover,
-.block.row .advancedView .slick-next:hover,
-.columns-view .advancedView .slick-next:hover {
-  opacity: 1 !important;
-  transform: translateY(-50%) scale(1.1) !important;
+@media (hover: hover) and (pointer: fine) {
+  .row-column .advancedView .slick-prev:hover:not(:disabled),
+  .block.row .advancedView .slick-prev:hover:not(:disabled),
+  .columns-view .advancedView .slick-prev:hover:not(:disabled),
+  .row-column .advancedView .slick-next:hover:not(:disabled),
+  .block.row .advancedView .slick-next:hover:not(:disabled),
+  .columns-view .advancedView .slick-next:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.06) !important;
+  }
 }
 
 /* Ensure row column containment and positioning context */
@@ -679,21 +751,33 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 }
 
 /* end eventCard */
-/* Unified Dots & Play/Pause Container */
+/* Unified Dots & Play/Pause Container - Modern discreet glassmorphic pill */
 .advancedView .slick-dots-container {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 7px !important;
   position: absolute !important;
-  bottom: 12px !important;
+  bottom: 10px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: auto !important;
   max-width: 90% !important;
   margin: 0 !important;
-  padding: 2px 8px !important;
-  z-index: 5 !important;
+  padding: 3px 8px 3px 4px !important;
+  border-radius: 9999px !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16) !important;
+  opacity: 0.9 !important;
+  z-index: 10 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.advancedView .slick-dots-container:hover {
+  opacity: 1 !important;
 }
 
 .advancedView .slick-dots-container .slick-dots {
@@ -701,6 +785,7 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 5px !important;
   width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -711,36 +796,91 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   list-style: none !important;
 }
 
+.advancedView .slick-dots-container .slick-dots li {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.advancedView .slick-dots-container .slick-dots li button {
+  width: 6px !important;
+  height: 6px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease !important;
+}
+
+.advancedView .slick-dots-container .slick-dots li button::before {
+  display: none !important;
+  content: none !important;
+}
+
+.advancedView .slick-dots-container .slick-dots li.slick-active button {
+  width: 14px !important;
+  background: #ffffff !important;
+}
+
+.advancedView .slick-dots-container .slick-dots li button:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
 .advancedView .slick-dots-container .playpause {
   position: static !important;
   transform: none !important;
   margin: 0 !important;
-  padding: 2px !important;
-  min-height: 0 !important;
-  height: 24px !important;
-  width: 24px !important;
+  padding: 0 !important;
+  min-height: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  width: 22px !important;
+  border-radius: 9999px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: transparent !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   box-shadow: none !important;
-  border: none !important;
-  opacity: 0.5;
+  opacity: 1 !important;
   cursor: pointer;
   order: -1;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease !important;
 }
 
 .advancedView .slick-dots-container .playpause:hover {
-  opacity: 1;
-  transform: scale(1.15);
+  background: var(--yc-color-primary, #d92518) !important;
+  border-color: #ffffff !important;
+  transform: scale(1.06) !important;
 }
 
+.advancedView .slick-dots-container .playpause:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+  background: var(--yc-color-primary, #d92518) !important;
+}
+
+.advancedView .slick-dots-container .playpause .yc-carousel-btn-icon,
+.advancedView .slick-dots-container .playpause svg,
 .advancedView .slick-dots-container .playpause .image,
 .advancedView .slick-dots-container .playpause img {
-  height: 14px !important;
-  width: 14px !important;
-  display: block;
+  height: 12px !important;
+  width: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  fill: currentColor !important;
+  margin: 0 !important;
+  pointer-events: none;
 }
 
 /* Fallback standalone dots (when not using slick-dots-container) */

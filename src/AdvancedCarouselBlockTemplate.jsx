@@ -1,14 +1,58 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Image } from 'semantic-ui-react';
 import Slider from 'react-slick';
 import { Link } from 'react-router-dom';
+import { Icon } from '@plone/volto/components';
 import { flattenToAppURL } from '@plone/volto/helpers';
 import { isInternalURL } from '@plone/volto/helpers/Url/Url';
+import leftKeySVG from '@plone/volto/icons/left-key.svg';
+import rightKeySVG from '@plone/volto/icons/right-key.svg';
+import playSVG from '@plone/volto/icons/play.svg';
+import pauseSVG from '@plone/volto/icons/pause.svg';
 import CommonItemRenderer from './CommonItemRenderer';
 import processItemsForRecurrence from './processItemsForRecurrence';
 import PropTypes from 'prop-types'; // Import PropTypes
 import './Advanced.css'; // Import the CSS file
 import { FadeInSection } from './sharedUtils';
+
+const CarouselPrevArrow = ({ className = '', style, onClick }) => {
+  const isDisabled = className.includes('slick-disabled');
+  return (
+    <button
+      type="button"
+      className={`${className} yc-carousel-btn`.trim()}
+      style={style}
+      onClick={onClick}
+      disabled={isDisabled}
+      aria-disabled={isDisabled}
+      aria-label="Previous slide"
+      title="Previous slide"
+    >
+      <span className="yc-carousel-btn-icon" aria-hidden="true">
+        <Icon name={leftKeySVG} size="24px" />
+      </span>
+    </button>
+  );
+};
+
+const CarouselNextArrow = ({ className = '', style, onClick }) => {
+  const isDisabled = className.includes('slick-disabled');
+  return (
+    <button
+      type="button"
+      className={`${className} yc-carousel-btn`.trim()}
+      style={style}
+      onClick={onClick}
+      disabled={isDisabled}
+      aria-disabled={isDisabled}
+      aria-label="Next slide"
+      title="Next slide"
+    >
+      <span className="yc-carousel-btn-icon" aria-hidden="true">
+        <Icon name={rightKeySVG} size="24px" />
+      </span>
+    </button>
+  );
+};
 
 const useSliderControls = () => {
   const sliderRef = useRef(null);
@@ -116,26 +160,21 @@ const AdvancedCarouselBlockTemplate = ({
         autoplaySpeed={autoplaySpeed * 1000}
         pauseOnHover={false}
         arrows
+        prevArrow={<CarouselPrevArrow />}
+        nextArrow={<CarouselNextArrow />}
         appendDots={(dots) => (
           <div className="slick-dots-container">
             <button
               type="button"
-              className="ui circular button playpause"
+              className="ui circular button playpause yc-carousel-play-btn"
               onClick={togglePlay}
               aria-label={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
+              aria-pressed={Boolean(isPlaying)}
               title={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
             >
-              {isPlaying ? (
-                <Image
-                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTEgMjJoLTR2LTIwaDR2MjB6bTYtMjBoLTR2MjBoNHYtMjB6Ii8+PC9zdmc+"
-                  alt="Pause Slideshow"
-                />
-              ) : (
-                <Image
-                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAyMnYtMjBsMTggMTAtMTggMTB6Ii8+PC9zdmc+"
-                  alt="Play Slideshow"
-                />
-              )}
+              <span className="yc-carousel-btn-icon" aria-hidden="true">
+                <Icon name={isPlaying ? pauseSVG : playSVG} size="16px" />
+              </span>
             </button>
             <ul className="slick-dots">{dots}</ul>
           </div>

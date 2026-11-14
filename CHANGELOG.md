@@ -2,6 +2,16 @@
 
 All notable changes to `volto-advanced-variations` will be documented in this file.
 
+## [0.10.7] - 2026-11-14
+
+### Modern & Consistent Advanced Carousel Controls (`AdvancedCarouselBlockTemplate.jsx`, `Advanced.css`)
+- **Accessible SVG Arrow & Play/Pause Buttons (`AdvancedCarouselBlockTemplate.jsx`):**
+  - Replaced legacy `react-slick` icon-font arrows with custom `CarouselPrevArrow` and `CarouselNextArrow` `<button type="button">` components using `@plone/volto/components` `Icon` (`left-key.svg`, `right-key.svg`) with `aria-label`, `title`, and `disabled` / `aria-disabled` attributes matching `ImageGallery`.
+  - Replaced the base64 `<Image>` in `.playpause` with `<Icon name={isPlaying ? pauseSVG : playSVG} size="16px" />` and `aria-pressed`.
+- **Discreet Glassmorphic Styling & Side-Padding Placement (`Advanced.css`):**
+  - Styled `.advancedView .slick-prev`, `.advancedView .slick-next`, and `.slick-dots-container` consistently with Image Gallery (`rgba(15, 23, 42, 0.55)`, `backdrop-filter: blur(6px)`, `1px solid rgba(255, 255, 255, 0.28)`, `opacity: 0.9`, `--yc-color-primary` hover/focus-visible), and added `filter: none !important;` on `.slick-prev` / `.slick-next` to prevent theme `invert(1)` overrides.
+  - Sized `prev`/`next` buttons to `20px × 20px` (`12px` icon) and positioned them outside the image in the `1.5rem` (`21px`) side padding/gutter (`left: -21px` / `right: -21px`), while keeping full-bleed carousels inset.
+
 ## [0.10.6] - 2026-11-11
 
 ### Row & Column Side Padding Alignment (`Advanced.css`, `MosaicListing.css`)
