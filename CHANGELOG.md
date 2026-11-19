@@ -2,6 +2,16 @@
 
 All notable changes to `volto-advanced-variations` will be documented in this file.
 
+## [0.10.8] - 2026-11-19
+
+### Accessible Touch Targets & Mobile INP Optimization (`Advanced.css`)
+- **WCAG 2.5.8 / Axe `target-size` Compliance:**
+  - Increased `.advancedView .slick-prev` and `.advancedView .slick-next` to `32px × 32px` (`16px` icon), adjusted mobile/tablet (`<= 991px`) offsets to `-12px`, and added `touch-action: manipulation`.
+  - Increased `.advancedView .slick-dots-container .playpause` (and fallback `.advancedView > .playpause`) to `28px × 28px` (`14px` icon) with `touch-action: manipulation`.
+  - Updated `.advancedView .slick-dots-container .slick-dots li button` to `24px × 24px` transparent touch targets (`gap: 0`) while preserving the compact `6px × 6px` (`16px × 6px` active) visual dot via `button::before`.
+- **Mobile Compositor Performance:**
+  - Disabled `backdrop-filter: blur(6px)` on carousel arrows and `.slick-dots-container` at `<= 991px` with a `rgba(15, 23, 42, 0.75)` fallback to avoid mobile GPU readback stalls.
+
 ## [0.10.7] - 2026-11-14
 
 ### Modern & Consistent Advanced Carousel Controls (`AdvancedCarouselBlockTemplate.jsx`, `Advanced.css`)
