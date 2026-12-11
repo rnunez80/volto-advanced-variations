@@ -2,6 +2,11 @@
 
 All notable changes to `volto-advanced-variations` will be documented in this file.
 
+## [0.10.9] - 2026-12-11
+
+### Event Calendar Badge Formatting (`sharedUtils.jsx`, `Advanced.css`)
+- **Short Month & Year Display (`getEventCard`):** Formatted event card `startMonth` as short month + year (e.g., `Dec 2026`) instead of full month name without year, and added `white-space: nowrap;` in `Advanced.css` to prevent month/year text from wrapping.
+
 ## [0.10.8] - 2026-11-19
 
 ### Accessible Touch Targets & Mobile INP Optimization (`Advanced.css`)
