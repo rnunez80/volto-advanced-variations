@@ -14,7 +14,7 @@ export const getEventCard = (item) => {
       );
     }
     const parsedDate = new Date(Date.parse(item.start));
-    startMonth = `${parsedDate.toLocaleString('default', { month: 'long' })}`;
+    startMonth = `${parsedDate.toLocaleString('default', { month: 'short' })} ${parsedDate.getFullYear()}`;
     startDay = `${parsedDate.getDate()}`;
     startWeekday = `${parsedDate.toLocaleString('default', { weekday: 'long' })}`;
     startTime = `${parsedDate.toLocaleString('default', {

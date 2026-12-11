@@ -737,6 +737,7 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   font-size: 1.1em;
   line-height: 1.3em;
   display: block;
+  white-space: nowrap;
 }
 
 .cal_day {
