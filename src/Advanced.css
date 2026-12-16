@@ -251,10 +251,6 @@
   padding: 0;
 }
 
-.listing.advancedCarousel.has--stretch--stretch .advancedView:hover .column1 .slick-next {
-  transform: translateX(-58px);
-}
-
 /*@media screen and (min-width: 767px) and (max-width: 1790px) {*/
 /*  body:not(.view-editview):not(.view-addview):not(.document_wide_view):not(.is-anonymous):not(.has-toolbar-collapsed) .stretch .advancedView {*/
 /*    margin: 0 0 0 186px;*/
@@ -350,6 +346,10 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 }
 
 /* Slick Arrow Controls - Modern glassmorphic style matching Image Gallery */
+.advancedView .slick-dotted.slick-slider {
+  margin-bottom: 0 !important;
+}
+
 .advancedView .slick-prev::before,
 .advancedView .slick-next::before {
   content: none !important;
@@ -358,6 +358,13 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 
 .advancedView .slick-prev,
 .advancedView .slick-next {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  flex-shrink: 0 !important;
   z-index: 10 !important;
   width: 32px !important;
   height: 32px !important;
@@ -379,8 +386,6 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   opacity: 0.9 !important;
   cursor: pointer;
   touch-action: manipulation;
-  top: 50% !important;
-  bottom: auto !important;
   transition:
     opacity 0.2s ease,
     background-color 0.2s ease,
@@ -404,18 +409,6 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   pointer-events: none;
 }
 
-.advancedView .slick-prev {
-  left: -21px !important;
-  right: auto !important;
-  transform: translateY(-50%) !important;
-}
-
-.advancedView .slick-next {
-  right: -21px !important;
-  left: auto !important;
-  transform: translateY(-50%) !important;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .advancedView .slick-prev:hover:not(:disabled),
   .advancedView .slick-next:hover:not(:disabled) {
@@ -424,13 +417,13 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
     border-color: #ffffff !important;
     color: #ffffff !important;
     box-shadow: 0 6px 16px rgba(217, 37, 24, 0.4) !important;
-    transform: translateY(-50%) scale(1.06) !important;
+    transform: scale(1.06) !important;
   }
 }
 
 .advancedView .slick-prev:active:not(:disabled),
 .advancedView .slick-next:active:not(:disabled) {
-  transform: translateY(-50%) scale(0.96) !important;
+  transform: scale(0.96) !important;
 }
 
 .advancedView .slick-prev:focus-visible,
@@ -452,7 +445,7 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   cursor: default !important;
 }
 
-/* On mobile / tablet, keep arrows inside the 1.5rem side padding without clipping and avoid backdrop-filter compositor stalls */
+/* On mobile / tablet, avoid backdrop-filter compositor stalls */
 @media screen and (max-width: 991px) {
   .advancedView .slick-prev,
   .advancedView .slick-next,
@@ -460,55 +453,6 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: rgba(15, 23, 42, 0.75) !important;
-  }
-  .advancedView .slick-prev {
-    left: -12px !important;
-  }
-  .advancedView .slick-next {
-    right: -12px !important;
-  }
-}
-
-/* Full width carousels outside rows: keep arrows aligned with layout bounds instead of hugging viewport edge */
-.has--block-width--full .advancedView .slick-prev,
-.has--stretch--stretch .advancedView .slick-prev,
-.stretch .advancedView .slick-prev {
-  left: max(20px, calc((100% - var(--layout-container-width, 1440px)) / 2 + 20px)) !important;
-}
-
-.has--block-width--full .advancedView .slick-next,
-.has--stretch--stretch .advancedView .slick-next,
-.stretch .advancedView .slick-next {
-  right: max(20px, calc((100% - var(--layout-container-width, 1440px)) / 2 + 20px)) !important;
-}
-
-/* When carousel is ON A ROW: place arrows outside the image in the column padding/gutter */
-.row-column .advancedView .slick-prev,
-.block.row .advancedView .slick-prev,
-.columns-view .advancedView .slick-prev {
-  left: -21px !important;
-  right: auto !important;
-  z-index: 10 !important;
-  transform: translateY(-50%) !important;
-}
-
-.row-column .advancedView .slick-next,
-.block.row .advancedView .slick-next,
-.columns-view .advancedView .slick-next {
-  right: -21px !important;
-  left: auto !important;
-  z-index: 10 !important;
-  transform: translateY(-50%) !important;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .row-column .advancedView .slick-prev:hover:not(:disabled),
-  .block.row .advancedView .slick-prev:hover:not(:disabled),
-  .columns-view .advancedView .slick-prev:hover:not(:disabled),
-  .row-column .advancedView .slick-next:hover:not(:disabled),
-  .block.row .advancedView .slick-next:hover:not(:disabled),
-  .columns-view .advancedView .slick-next:hover:not(:disabled) {
-    transform: translateY(-50%) scale(1.06) !important;
   }
 }
 
@@ -525,10 +469,10 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   position: relative !important;
 }
 
-/* Inside row columns: contain dots to column width */
-.row-column .advancedView .slick-dots,
-.block.row .advancedView .slick-dots,
-.columns-view .advancedView .slick-dots {
+/* Inside row columns: contain standalone dots to column width */
+.row-column .advancedView .slick-dots:not(.slick-dots-container *),
+.block.row .advancedView .slick-dots:not(.slick-dots-container *),
+.columns-view .advancedView .slick-dots:not(.slick-dots-container *) {
   width: 100% !important;
   max-width: 100% !important;
   left: 0 !important;
@@ -760,21 +704,37 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 }
 
 /* end eventCard */
-/* Unified Dots & Play/Pause Container - Modern discreet glassmorphic pill */
+/* Unified Controls Bar & Dots + Play/Pause Container - Below slides so controls never block text */
+.advancedView .yc-carousel-controls-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 12px auto 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  z-index: 10 !important;
+}
+
 .advancedView .slick-dots-container {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 2px !important;
-  position: absolute !important;
-  bottom: 10px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
+  position: static !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
   width: auto !important;
-  max-width: 90% !important;
+  max-width: calc(100% - 84px) !important;
   margin: 0 !important;
   padding: 2px 6px !important;
-  border-radius: 9999px !important;
+  box-sizing: border-box !important;
+  border-radius: 20px !important;
   background: rgba(15, 23, 42, 0.55) !important;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -792,6 +752,7 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 .advancedView .slick-dots-container .slick-dots {
   position: static !important;
   display: inline-flex !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 0 !important;
@@ -889,6 +850,7 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
   opacity: 1 !important;
   cursor: pointer;
   touch-action: manipulation;
+  flex-shrink: 0 !important;
   order: -1;
   transition:
     background-color 0.2s ease,
@@ -926,10 +888,12 @@ body.content-view-edit .advancedSlider .column1 > .slick-list {
 /* Fallback standalone dots (when not using slick-dots-container) */
 .advancedView > .slick-slider > .slick-dots,
 .advancedView .slick-dots:not(.slick-dots-container *) {
-  bottom: 16px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
   width: auto !important;
+  margin: 12px auto 0 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;

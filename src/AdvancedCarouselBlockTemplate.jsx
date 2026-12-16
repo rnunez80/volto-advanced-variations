@@ -60,9 +60,9 @@ const useSliderControls = () => {
 
   const togglePlay = () => {
     if (isPlaying) {
-      sliderRef.current.slickPause();
+      sliderRef.current?.slickPause();
     } else {
-      sliderRef.current.slickPlay();
+      sliderRef.current?.slickPlay();
     }
     setIsPlaying(!isPlaying);
   };
@@ -150,7 +150,7 @@ const AdvancedCarouselBlockTemplate = ({
         ref={sliderRef}
         className={`column${howManyColumns}`}
         dots
-        dotsClass="slick-dots-container"
+        dotsClass="yc-carousel-controls-bar"
         infinite
         lazyLoad
         speed={500}
@@ -159,26 +159,41 @@ const AdvancedCarouselBlockTemplate = ({
         autoplay={autoPlay}
         autoplaySpeed={autoplaySpeed * 1000}
         pauseOnHover={false}
-        arrows
-        prevArrow={<CarouselPrevArrow />}
-        nextArrow={<CarouselNextArrow />}
-        appendDots={(dots) => (
-          <div className="slick-dots-container">
-            <button
-              type="button"
-              className="ui circular button playpause yc-carousel-play-btn"
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
-              aria-pressed={Boolean(isPlaying)}
-              title={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
-            >
-              <span className="yc-carousel-btn-icon" aria-hidden="true">
-                <Icon name={isPlaying ? pauseSVG : playSVG} size="16px" />
-              </span>
-            </button>
-            <ul className="slick-dots">{dots}</ul>
-          </div>
-        )}
+        arrows={false}
+        appendDots={(dots) => {
+          const isSinglePage = !Array.isArray(dots) || dots.length <= 1;
+          return (
+            <div className="yc-carousel-controls-bar">
+              <CarouselPrevArrow
+                className={`slick-arrow slick-prev${
+                  isSinglePage ? ' slick-disabled' : ''
+                }`}
+                onClick={() => sliderRef.current?.slickPrev()}
+              />
+              <div className="slick-dots-container">
+                <button
+                  type="button"
+                  className="ui circular button playpause yc-carousel-play-btn"
+                  onClick={togglePlay}
+                  aria-label={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
+                  aria-pressed={Boolean(isPlaying)}
+                  title={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
+                >
+                  <span className="yc-carousel-btn-icon" aria-hidden="true">
+                    <Icon name={isPlaying ? pauseSVG : playSVG} size="16px" />
+                  </span>
+                </button>
+                <ul className="slick-dots">{dots}</ul>
+              </div>
+              <CarouselNextArrow
+                className={`slick-arrow slick-next${
+                  isSinglePage ? ' slick-disabled' : ''
+                }`}
+                onClick={() => sliderRef.current?.slickNext()}
+              />
+            </div>
+          );
+        }}
         responsive={
           howManyColumns >= 3
             ? [
