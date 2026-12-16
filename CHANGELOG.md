@@ -2,6 +2,12 @@
 
 All notable changes to `volto-advanced-variations` will be documented in this file.
 
+## [0.10.10] - 2026-12-16
+
+### Unified Bottom Carousel Controls Bar (`AdvancedCarouselBlockTemplate.jsx`, `Advanced.css`)
+- Moved previous/next arrows, play/pause button, and pagination dots into a centered `.yc-carousel-controls-bar` in normal flow below the slides (`arrows={false}`, `dotsClass="yc-carousel-controls-bar"`), preventing controls from overlapping slide text, dates, or card edges across full-width, multi-column, row, tablet, and mobile layouts.
+- Enabled dot wrapping (`flex-wrap: wrap`) inside `.slick-dots-container`, added optional chaining on `sliderRef` controls, removed obsolete floating side-arrow offsets, and preserved WCAG 2.5.8 touch targets and mobile `backdrop-filter: none` optimization.
+
 ## [0.10.9] - 2026-12-11
 
 ### Event Calendar Badge Formatting (`sharedUtils.jsx`, `Advanced.css`)
